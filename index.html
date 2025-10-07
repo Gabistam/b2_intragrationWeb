@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment fonctionne le Web ? - B2 Web & Multimédia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            margin-top: 80px;
+            margin-bottom: 40px;
+        }
+
+        /* Navigation fixe */
+        .nav-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #eee;
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-title {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.85em;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Titre principal */
+        .hero-title {
+            font-size: 2.5em;
+            text-align: center;
+            margin: 40px 0 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        /* Sections */
+        .section {
+            margin: 50px 0;
+            padding: 30px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section h2 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #333;
+            border-left: 5px solid #667eea;
+            padding-left: 20px;
+        }
+
+        .section h3 {
+            font-size: 1.5em;
+            margin: 30px 0 15px;
+            color: #667eea;
+        }
+
+        .section p {
+            margin: 15px 0;
+            font-size: 1.05em;
+        }
+
+        .section ul, .section ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+
+        .section li {
+            margin: 8px 0;
+            font-size: 1.05em;
+        }
+
+        /* Images */
+        .image-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .image-caption {
+            margin-top: 15px;
+            font-style: italic;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        /* Cartes simples */
+        .simple-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .simple-card {
+            background: linear-gradient(135deg, #f8f9ff, #e8f0ff);
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .simple-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .simple-card h4 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+
+        /* Boîtes colorées */
+        .info-box {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid;
+        }
+
+        .info-box.blue {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+
+        .info-box.green {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+
+        .info-box.orange {
+            background: #fff8e1;
+            border-color: #ff9800;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Étapes simples */
+        .steps {
+            margin: 30px 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        /* Tableaux simples */
+        .simple-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .simple-table thead {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .simple-table th,
+        .simple-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .simple-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Quiz simplifié */
+        .quiz-box {
+            margin: 40px 0;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .quiz-title {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .quiz-title:hover {
+            background: #5a6fd8;
+        }
+
+        .quiz-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .quiz-arrow.open {
+            transform: rotate(180deg);
+        }
+
+        .quiz-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .quiz-content.open {
+            max-height: 3000px;
+        }
+
+        .quiz-question {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        .quiz-option {
+            padding: 12px 18px;
+            margin: 10px 0;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .quiz-option.correct {
+            background: #e8f5e9;
+            border-color: #4caf50;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .quiz-option.incorrect {
+            background: #ffebee;
+            border-color: #f44336;
+            color: #d32f2f;
+        }
+
+        .quiz-option.disabled {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .quiz-feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.correct {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            color: #2e7d32;
+        }
+
+        .quiz-feedback.incorrect {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            color: #d32f2f;
+        }
+
+        .quiz-score {
+            padding: 25px;
+            background: #f8f9fa;
+            text-align: center;
+            display: none;
+            font-size: 1.1em;
+        }
+
+        .quiz-score.show {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2em;
+            }
+
+            .simple-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin-top: 60px;
+                padding: 15px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-fixed">
+        <div class="nav-container">
+            <div class="nav-title">🌐 Comment fonctionne le Web ?</div>
+            <div class="nav-links">
+                <a href="#intro">Introduction</a>
+                <a href="#composants">Composants</a>
+                <a href="#outils">Outils</a>
+                <a href="#pratique">Pratique</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Titre -->
+        <h1 class="hero-title">🌐 Comment fonctionne le Web ?</h1>
+        <p class="hero-subtitle">Découverte simple et accessible du monde du web</p>
+
+        <!-- Section Introduction -->
+        <div id="intro" class="section">
+            <h2>📖 Introduction : C'est quoi le web ?</h2>
+            
+            <p><strong>Le web</strong>, c'est comme une immense bibliothèque mondiale accessible depuis votre ordinateur ou téléphone. Quand vous tapez "www.google.com" dans votre navigateur, vous demandez à voir une "page" de cette bibliothèque géante !</p>
+
+           
+
+            <h3>🎯 Ce que vous allez apprendre</h3>
+            
+            <div class="simple-cards">
+                <div class="simple-card">
+                    <h4>🖥️ Les serveurs</h4>
+                    <p>Des ordinateurs spéciaux qui "servent" les sites web aux visiteurs</p>
+                </div>
+                
+                <div class="simple-card">
+                    <h4>🌍 Les navigateurs</h4>
+                    <p>Chrome, Firefox, Safari... les applications pour visiter les sites</p>
+                </div>
+                
+                <div class="simple-card">
+                    <h4>🏢 Les hébergeurs</h4>
+                    <p>Les entreprises qui louent des serveurs pour stocker les sites</p>
+                </div>
+                
+                <div class="simple-card">
+                    <h4>🛠️ Les outils</h4>
+                    <p>Les logiciels pour créer et gérer des sites web</p>
+                </div>
+            </div>
+
+            <!-- Quiz 1 -->
+            <div class="quiz-box">
+                <div class="quiz-title" onclick="toggleQuiz(1)">
+                    <span>🎯 Quiz 1 : Avez-vous compris l'introduction ?</span>
+                    <span class="quiz-arrow">▼</span>
+                </div>
+                <div id="quiz1" class="quiz-content">
+                    <div class="quiz-question">
+                        <div class="question-text">1. Le web, c'est quoi ?</div>
+                        <div class="quiz-options" id="quiz1-q1"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <div class="question-text">2. Dans l'analogie de la pizza, qui représente le serveur web ?</div>
+                        <div class="quiz-options" id="quiz1-q2"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <div class="question-text">3. Un navigateur web, c'est :</div>
+                        <div class="quiz-options" id="quiz1-q3"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <div class="question-text">4. Que fait un hébergeur ?</div>
+                        <div class="quiz-options" id="quiz1-q4"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <div class="question-text">5. Internet et le web, c'est pareil ?</div>
+                        <div class="quiz-options" id="quiz1-q5"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-score">
+                        <h4>🎉 Votre résultat</h4>
+                        <p class="score-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Composants -->
+        <div id="composants" class="section">
+            <h2>🧩 Les 4 composants essentiels du web</h2>
+
+            <h3>🖥️ 1. Les serveurs - Les cuisines du web</h3>
+            
+            <p>Un <strong>serveur</strong>, c'est un ordinateur très puissant qui reste allumé 24h/24 et 7j/7. Son travail ? Stocker les sites web et les envoyer aux visiteurs qui les demandent.</p>
+
+            <div class="info-box green">
+                <strong>✅ Ce qu'il faut retenir</strong>
+                Un serveur, c'est comme une grande cuisine de restaurant :
+                <ul style="margin-top: 10px;">
+                    <li>Il stocke tous les "ingrédients" (fichiers du site)</li>
+                    <li>Il prépare les "plats" (pages web)</li>
+                    <li>Il les envoie aux clients qui commandent</li>
+                    <li>Il peut servir des milliers de personnes en même temps</li>
+                </ul>
+            </div>
+
+            <div class="simple-cards">
+                <div class="simple-card">
+                    <h4>🏢 Serveur mutualisé</h4>
+                    <p><strong>Prix :</strong> 3-10€/mois</p>
+                    <p>Comme un appartement partagé : plusieurs sites sur un même serveur. Parfait pour débuter !</p>
+                </div>
+                
+                <div class="simple-card">
+                    <h4>🎯 Serveur dédié</h4>
+                    <p><strong>Prix :</strong> 50-300€/mois</p>
+                    <p>Comme une maison individuelle : un serveur rien que pour vous. Pour les gros sites.</p>
+                </div>
+                
+                <div class="simple-card">
+                    <h4>☁️ Serveur cloud</h4>
+                    <p><strong>Prix :</strong> Variable</p>
+                    <p>Flexible : vous payez uniquement ce que vous utilisez, idéal pour les sites qui grandissent.</p>
+                </div>
+            </div>
+
+            <h3>🌍 2. Les navigateurs - Vos fenêtres sur le web</h3>
+            
+            <p>Un <strong>navigateur</strong>, c'est l'application que vous utilisez pour visiter les sites web. Chrome, Firefox, Safari... ce sont tous des navigateurs !</p>
+
+            <div class="image-container">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3Crect fill='%23667eea' width='1200' height='600'/%3E%3Ctext x='600' y='300' font-family='Arial' font-size='40' fill='white' text-anchor='middle'%3EIMAGE 2 : Écosystème HTML/CSS - IDE - Navigateur%3C/text%3E%3C/svg%3E" alt="Écosystème web : HTML, CSS, IDE et Navigateur">
+                <p class="image-caption">Insérez votre deuxième image ici (HTML, CSS, IDE, Navigateur)</p>
+            </div>
+
+            <table class="simple-table">
+                <thead>
+                    <tr>
+                        <th>Navigateur</th>
+                        <th>Créateur</th>
+                        <th>Popularité</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Chrome</strong></td>
+                        <td>Google</td>
+                        <td>⭐⭐⭐⭐⭐ (Le plus utilisé)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Safari</strong></td>
+                        <td>Apple</td>
+                        <td>⭐⭐⭐⭐ (Sur iPhone et Mac)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Firefox</strong></td>
+                        <td>Mozilla</td>
+                        <td>⭐⭐⭐ (Respecte la vie privée)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Edge</strong></td>
+                        <td>Microsoft</td>
+                        <td>⭐⭐⭐ (Intégré à Windows)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box blue">
+                <strong>🔍 Le rôle du navigateur</strong>
+                <ol style="margin-top: 10px;">
+                    <li>Vous tapez une adresse (exemple : www.google.com)</li>
+                    <li>Le navigateur demande la page au serveur</li>
+                    <li>Le serveur envoie du code (HTML, CSS, JavaScript)</li>
+                    <li>Le navigateur "traduit" ce code en page visuelle</li>
+                    <li>Vous voyez la page s'afficher !</li>
+                </ol>
+            </div>
+
+            <h3>🏢 3. Les hébergeurs - Les propriétaires de serveurs</h3>
+            
+            <p>Un <strong>hébergeur</strong>, c'est une entreprise qui possède de gros serveurs et qui les loue aux gens qui veulent créer un site web.</p>
+
+            <div class="info-box orange">
+                <strong>💰 Exemple de prix</strong>
+                Pour un petit site personnel :
+                <ul style="margin-top: 10px;">
+                    <li>Hébergement : 5€/mois</li>
+                    <li>Nom de domaine (www.monsite.com) : 10€/an</li>
+                    <li>Certificat HTTPS (sécurité) : Souvent gratuit</li>
+                </ul>
+                <strong>Total :</strong> Environ 70€ pour la première année !
+            </div>
+
+            <h3>📡 4. Les FAI - Votre accès à Internet</h3>
+            
+            <p>Le <strong>FAI</strong> (Fournisseur d'Accès Internet), c'est votre opérateur Internet : Orange, Free, SFR, Bouygues...</p>
+
+            <p><strong>Différence importante :</strong></p>
+            <ul>
+                <li><strong>FAI :</strong> Vous donne l'accès à Internet depuis chez vous (comme la route pour circuler)</li>
+                <li><strong>Hébergeur :</strong> Loue un serveur pour votre site web (comme un local commercial)</li>
+            </ul>
+
+            <!-- Quiz 2 -->
+            <div class="quiz-box">
+                <div class="quiz-title" onclick="toggleQuiz(2)">
+                    <span>🎯 Quiz 2 : Les composants du web</span>
+                    <span class="quiz-arrow">▼</span>
+                </div>
+                <div id="quiz2" class="quiz-content">
+                    <div class="quiz-question">
+                        <div class="question-text">1. Un serveur, c'est :</div>
+                        <div class="quiz-options" id="quiz2-q1"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <div class="question-text">2. Quel navigateur est le plus utilisé ?</div>
+                        <div class="quiz-options" id="quiz2-q2"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <div class="question-text">3. Un hébergeur mutualisé coûte environ :</div>
+                        <div class="quiz-options" id="quiz2-q3"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <div class="question-text">4. Orange, Free, SFR sont des :</div>
+                        <div class="quiz-options" id="quiz2-q4"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <div class="question-text">5. Le navigateur transforme :</div>
+                        <div class="quiz-options" id="quiz2-q5"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-score">
+                        <h4>🎉 Votre résultat</h4>
+                        <p class="score-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Outils -->
+        <div id="outils" class="section">
+            <h2>🛠️ Les outils pour créer des sites web</h2>
+
+            <h3>📝 Visual Studio Code - Votre éditeur de code</h3>
+            
+            <p>Pour créer un site web, vous avez besoin d'un <strong>éditeur de code</strong> - un logiciel pour écrire votre code. Le plus populaire s'appelle <strong>Visual Studio Code</strong> (VS Code).</p>
+
+            <div class="info-box green">
+                <strong>✅ Pourquoi VS Code ?</strong>
+                <ul style="margin-top: 10px;">
+                    <li>C'est <strong>gratuit</strong></li>
+                    <li>Facile à utiliser</li>
+                    <li>Fonctionne sur Windows, Mac et Linux</li>
+                    <li>Colore votre code pour mieux le lire</li>
+                    <li>Propose des suggestions automatiques</li>
+                </ul>
+            </div>
+
+            <div class="image-container">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3Crect fill='%23764ba2' width='1200' height='600'/%3E%3Ctext x='600' y='300' font-family='Arial' font-size='40' fill='white' text-anchor='middle'%3EIMAGE 1 : Iceberg Frontend/Backend%3C/text%3E%3C/svg%3E" alt="Écosystème web : Frontend et Backend">
+                <p class="image-caption">Insérez votre première image ici (Iceberg Frontend/Backend)</p>
+            </div>
+
+            <h3>📤 FTP - Pour envoyer vos fichiers</h3>
+            
+            <p>Une fois votre site créé sur votre ordinateur, il faut l'<strong>envoyer sur le serveur</strong>. Pour ça, on utilise un logiciel FTP.</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Créer votre site</h4>
+                        <p>Vous créez vos pages HTML, CSS, images... sur votre ordinateur avec VS Code.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Installer FileZilla</h4>
+                        <p>FileZilla est le logiciel gratuit le plus utilisé pour transférer des fichiers.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Se connecter au serveur</h4>
+                        <p>Votre hébergeur vous donne une adresse, un nom d'utilisateur et un mot de passe.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Envoyer les fichiers</h4>
+                        <p>Vous faites glisser vos fichiers depuis votre ordinateur vers le serveur. C'est tout !</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Visiter votre site</h4>
+                        <p>Tapez votre nom de domaine dans un navigateur : votre site est en ligne ! 🎉</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>📊 Les bases de données - Pour stocker des informations</h3>
+            
+            <p>Une <strong>base de données</strong>, c'est comme un grand classeur électronique qui stocke des informations de façon organisée.</p>
+
+            <div class="info-box blue">
+                <strong>💡 Exemple concret</strong>
+                Sur un site de vente en ligne :
+                <ul style="margin-top: 10px;">
+                    <li>Les <strong>produits</strong> sont dans une base de données</li>
+                    <li>Les <strong>comptes clients</strong> aussi</li>
+                    <li>Les <strong>commandes</strong> également</li>
+                </ul>
+                Quand quelqu'un cherche "chaussures rouges", le site interroge la base pour afficher tous les produits correspondants.
+            </div>
+
+            <div class="simple-cards">
+                <div class="simple-card">
+                    <h4>🗄️ MySQL</h4>
+                    <p>La base de données la plus populaire. Gratuite et facile à utiliser pour débuter.</p>
+                </div>
+                
+                <div class="simple-card">
+                    <h4>🛠️ phpMyAdmin</h4>
+                    <p>Un outil avec boutons et menus pour gérer MySQL sans taper de code.</p>
+                </div>
+            </div>
+
+            <!-- Quiz 3 -->
+            <div class="quiz-box">
+                <div class="quiz-title" onclick="toggleQuiz(3)">
+                    <span>🎯 Quiz 3 : Les outils du développeur</span>
+                    <span class="quiz-arrow">▼</span>
+                </div>
+                <div id="quiz3" class="quiz-content">
+                    <div class="quiz-question">
+                        <div class="question-text">1. Visual Studio Code est :</div>
+                        <div class="quiz-options" id="quiz3-q1"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <div class="question-text">2. À quoi sert FileZilla ?</div>
+                        <div class="quiz-options" id="quiz3-q2"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <div class="question-text">3. Une base de données, c'est :</div>
+                        <div class="quiz-options" id="quiz3-q3"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <div class="question-text">4. MySQL est :</div>
+                        <div class="quiz-options" id="quiz3-q4"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <div class="question-text">5. Pour mettre un site en ligne, il faut :</div>
+                        <div class="quiz-options" id="quiz3-q5"></div>
+                        <div class="quiz-feedback"><div class="feedback-text"></div></div>
+                    </div>
+
+                    <div class="quiz-score">
+                        <h4>🎉 Votre résultat</h4>
+                        <p class="score-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Pratique -->
+        <div id="pratique" class="section">
+            <h2>🚀 En pratique : Créer votre premier site</h2>
+
+            <h3>📝 Étape par étape</h3>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Installer VS Code</h4>
+                        <p>Téléchargez-le gratuitement sur <strong>code.visualstudio.com</strong></p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Créer un dossier</h4>
+                        <p>Sur votre ordinateur, créez un dossier "mon-site-web"</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Créer une page HTML</h4>
+                        <p>Dans VS Code, créez un fichier "index.html" et écrivez votre première page !</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Ouvrir dans le navigateur</h4>
+                        <p>Double-cliquez sur votre fichier HTML : il s'ouvre dans votre navigateur !</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Choisir un hébergeur</h4>
+                        <p>Comparez les offres (OVH, Hostinger, o2switch...) et choisissez selon votre budget</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h4>Envoyer avec FTP</h4>
+                        <p>Utilisez FileZilla pour transférer vos fichiers sur le serveur</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <h4>Votre site est en ligne ! 🎉</h4>
+                        <p>Visitez votre nom de domaine : tout le monde peut maintenant voir votre site !</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box green">
+                <strong>🎓 Pour aller plus loin</strong>
+                <p style="margin-top: 10px;">Maintenant que vous comprenez comment fonctionne le web, vous pouvez :</p>
+                <ul style="margin-top: 10px;">
+                    <li>Apprendre le <strong>HTML</strong> pour créer la structure des pages</li>
+                    <li>Apprendre le <strong>CSS</strong> pour rendre vos pages jolies</li>
+                    <li>Apprendre le <strong>JavaScript</strong> pour rendre vos sites interactifs</li>
+                    <li>Créer votre <strong>portfolio</strong> pour montrer vos projets</li>
+                </ul>
+            </div>
+
+            <div class="info-box blue">
+                <strong>📚 Ressources gratuites recommandées</strong>
+                <ul style="margin-top: 10px;">
+                    <li><strong>OpenClassrooms</strong> : Cours en français, gratuits</li>
+                    <li><strong>freeCodeCamp</strong> : Exercices interactifs</li>
+                    <li><strong>W3Schools</strong> : Références et tutoriels</li>
+                    <li><strong>YouTube</strong> : Grafikart, Le Designer du Web (chaînes françaises)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; padding: 40px 20px; background: linear-gradient(135deg, #f8f9ff, #e8f0ff); border-radius: 12px; margin: 40px 0;">
+            <h2 style="color: #667eea; margin-bottom: 15px;">🎉 Félicitations !</h2>
+            <p style="font-size: 1.1em; color: #666;">Vous comprenez maintenant comment fonctionne le web. La prochaine étape : <strong>pratiquer</strong> en créant vos propres sites !</p>
+        </div>
+    </div>
+
+    <script>
+        // Données des quiz avec mélange automatique
+        const quizData = {
+            1: {
+                questions: [
+                    {
+                        options: [
+                            { text: "Une application sur votre téléphone", correct: false },
+                            { text: "Un système mondial pour consulter des pages web", correct: true },
+                            { text: "Un type d'ordinateur", correct: false }
+                        ],
+                        explanation: "Le web est un système d'information mondial qui permet de consulter des sites web via des navigateurs."
+                    },
+                    {
+                        options: [
+                            { text: "Vous (le client)", correct: false },
+                            { text: "Le pizzaiolo", correct: true },
+                            { text: "Le téléphone", correct: false }
+                        ],
+                        explanation: "Le pizzaiolo prépare et envoie la pizza, exactement comme le serveur prépare et envoie les pages web !"
+                    },
+                    {
+                        options: [
+                            { text: "Une application pour créer des sites", correct: false },
+                            { text: "Une application pour visiter des sites (Chrome, Firefox...)", correct: true },
+                            { text: "Un type de serveur", correct: false }
+                        ],
+                        explanation: "Chrome, Firefox, Safari sont des navigateurs : des applications pour afficher les sites web."
+                    },
+                    {
+                        options: [
+                            { text: "Il crée des sites web", correct: false },
+                            { text: "Il loue des serveurs pour stocker des sites", correct: true },
+                            { text: "Il vend des ordinateurs", correct: false }
+                        ],
+                        explanation: "Un hébergeur possède des serveurs et les loue aux gens qui veulent mettre leur site en ligne."
+                    },
+                    {
+                        options: [
+                            { text: "Oui, c'est exactement pareil", correct: false },
+                            { text: "Non, le web est une partie d'Internet", correct: true },
+                            { text: "Internet n'existe plus, seulement le web", correct: false }
+                        ],
+                        explanation: "Internet est le réseau global, le web est juste une partie d'Internet (il y a aussi les emails, les messageries...)"
+                    }
+                ]
+            },
+            2: {
+                questions: [
+                    {
+                        options: [
+                            { text: "Un type de navigateur", correct: false },
+                            { text: "Un ordinateur puissant qui stocke et envoie des sites web", correct: true },
+                            { text: "Un site internet", correct: false }
+                        ],
+                        explanation: "Un serveur est un ordinateur spécial, toujours allumé, qui stocke les sites web et les envoie aux visiteurs."
+                    },
+                    {
+                        options: [
+                            { text: "Internet Explorer", correct: false },
+                            { text: "Google Chrome", correct: true },
+                            { text: "Safari", correct: false }
+                        ],
+                        explanation: "Chrome a environ 65% de part de marché mondial, c'est le navigateur le plus populaire."
+                    },
+                    {
+                        options: [
+                            { text: "3 à 10€ par mois", correct: true },
+                            { text: "100€ par mois", correct: false },
+                            { text: "C'est toujours gratuit", correct: false }
+                        ],
+                        explanation: "Un hébergement mutualisé coûte entre 3 et 10€/mois, c'est parfait pour débuter avec un petit budget."
+                    },
+                    {
+                        options: [
+                            { text: "Des hébergeurs web", correct: false },
+                            { text: "Des FAI (Fournisseurs d'Accès Internet)", correct: true },
+                            { text: "Des navigateurs", correct: false }
+                        ],
+                        explanation: "Orange, Free, SFR sont des FAI : ils vous donnent l'accès à Internet depuis chez vous."
+                    },
+                    {
+                        options: [
+                            { text: "Le code HTML/CSS en page visuelle", correct: true },
+                            { text: "Les images en vidéos", correct: false },
+                            { text: "Votre voix en texte", correct: false }
+                        ],
+                        explanation: "Le navigateur 'lit' le code HTML/CSS/JavaScript et le transforme en la belle page que vous voyez !"
+                    }
+                ]
+            },
+            3: {
+                questions: [
+                    {
+                        options: [
+                            { text: "Un navigateur web", correct: false },
+                            { text: "Un éditeur de code gratuit", correct: true },
+                            { text: "Un hébergeur", correct: false }
+                        ],
+                        explanation: "VS Code est l'éditeur de code le plus populaire : gratuit, simple et puissant pour écrire du code."
+                    },
+                    {
+                        options: [
+                            { text: "À créer des sites web", correct: false },
+                            { text: "À transférer des fichiers vers un serveur", correct: true },
+                            { text: "À naviguer sur Internet", correct: false }
+                        ],
+                        explanation: "FileZilla est un logiciel FTP : il permet d'envoyer vos fichiers depuis votre ordinateur vers le serveur."
+                    },
+                    {
+                        options: [
+                            { text: "Un gros fichier Excel très organisé", correct: true },
+                            { text: "Un type de serveur", correct: false },
+                            { text: "Un navigateur spécial", correct: false }
+                        ],
+                        explanation: "Une base de données, c'est comme un classeur électronique géant qui stocke des informations de façon organisée."
+                    },
+                    {
+                        options: [
+                            { text: "Un éditeur de code", correct: false },
+                            { text: "Un système de base de données", correct: true },
+                            { text: "Un navigateur", correct: false }
+                        ],
+                        explanation: "MySQL est le système de base de données le plus utilisé au monde, gratuit et facile pour débuter."
+                    },
+                    {
+                        options: [
+                            { text: "Le créer + l'envoyer sur un serveur avec FTP", correct: true },
+                            { text: "Juste le créer sur son ordinateur", correct: false },
+                            { text: "Juste avoir un nom de domaine", correct: false }
+                        ],
+                        explanation: "Il faut créer le site sur votre ordinateur, puis l'envoyer sur un serveur avec un logiciel FTP pour qu'il soit accessible en ligne."
+                    }
+                ]
+            }
+        };
+
+        let quizScores = {};
+
+        // Fonction pour mélanger un tableau
+        function shuffle(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Initialiser les quiz avec options mélangées
+        function initQuiz(quizId) {
+            const quiz = quizData[quizId];
+            quiz.questions.forEach((question, index) => {
+                const container = document.getElementById(`quiz${quizId}-q${index + 1}`);
+                const shuffledOptions = shuffle(question.options);
+                
+                shuffledOptions.forEach((option, optIndex) => {
+                    const div = document.createElement('div');
+                    div.className = 'quiz-option';
+                    div.textContent = option.text;
+                    div.onclick = () => selectAnswer(quizId, index + 1, option.correct);
+                    container.appendChild(div);
+                });
+            });
+        }
+
+        // Toggle quiz
+        function toggleQuiz(quizId) {
+            const content = document.getElementById(`quiz${quizId}`);
+            const arrow = content.previousElementSibling.querySelector('.quiz-arrow');
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                arrow.classList.remove('open');
+            } else {
+                content.classList.add('open');
+                arrow.classList.add('open');
+            }
+        }
+
+        // Sélectionner réponse
+        function selectAnswer(quizId, questionId, isCorrect) {
+            const question = document.querySelectorAll(`#quiz${quizId} .quiz-question`)[questionId - 1];
+            const options = question.querySelectorAll('.quiz-option');
+            const feedback = question.querySelector('.quiz-feedback');
+            const feedbackText = feedback.querySelector('.feedback-text');
+            
+            // Désactiver toutes les options
+            options.forEach(option => {
+                option.classList.add('disabled');
+                if (option.textContent === event.target.textContent) {
+                    option.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+            });
+
+            // Marquer la bonne réponse
+            const correctOption = quizData[quizId].questions[questionId - 1].options.find(o => o.correct);
+            options.forEach(option => {
+                if (option.textContent === correctOption.text) {
+                    option.classList.add('correct');
+                }
+            });
+
+            // Afficher feedback
+            const explanation = quizData[quizId].questions[questionId - 1].explanation;
+            feedbackText.innerHTML = `<strong>${isCorrect ? '✅ Bravo !' : '❌ Pas tout à fait.'}</strong><br>${explanation}`;
+            feedback.classList.add('show', isCorrect ? 'correct' : 'incorrect');
+
+            // Score
+            if (!quizScores[quizId]) {
+                quizScores[quizId] = { correct: 0, total: 0 };
+            }
+            
+            if (isCorrect) quizScores[quizId].correct++;
+            quizScores[quizId].total++;
+
+            if (quizScores[quizId].total === 5) {
+                setTimeout(() => showQuizScore(quizId), 1000);
+            }
+        }
+
+        // Afficher score
+        function showQuizScore(quizId) {
+            const score = quizScores[quizId];
+            const scoreElement = document.querySelector(`#quiz${quizId} .quiz-score`);
+            const scoreText = scoreElement.querySelector('.score-text');
+            const percentage = Math.round((score.correct / score.total) * 100);
+            
+            let message = '';
+            let emoji = '';
+            
+            if (percentage >= 80) {
+                emoji = '🏆';
+                message = 'Excellent ! Vous avez tout compris !';
+            } else if (percentage >= 60) {
+                emoji = '👍';
+                message = 'Bien joué ! Relisez les points manqués.';
+            } else {
+                emoji = '📚';
+                message = 'Pas mal ! Relisez la section pour mieux comprendre.';
+            }
+            
+            scoreText.innerHTML = `${emoji}<br><strong>Score : ${score.correct}/5 (${percentage}%)</strong><br>${message}`;
+            scoreElement.classList.add('show');
+        }
+
+        // Navigation fluide
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Mettre à jour nav active
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+
+            function highlight() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (window.pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', highlight);
+            highlight();
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', function() {
+            initQuiz(1);
+            initQuiz(2);
+            initQuiz(3);
+            updateActiveNav();
+            console.log('🌐 Cours chargé ! Bonne formation ! 📚');
+        });
+    </script>
+</body>
+</html>
